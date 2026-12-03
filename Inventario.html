@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Villa's - Inventario</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema Villa's</h1>
+    </header>
+
+    <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="Inventario.html">Inventario</a>
+        <a href="AgTrabajadores.html">Nuevos trabajadores</a>
+        <a href="Reportes.html">Reportes</a>
+        <a href="Trabajadores.html">Empleados</a>
+        <a href="opciones.html">Menú</a>
+    </nav>
+
+    <main>
+
+    <section class="promocion" aria-labelledby="titulo-cotizador">
+        <h2 id="titulo-cotizador">Cotiza tu compra</h2>
+        <label for="producto">Producto</label>
+        <select id="producto">
+            <option value="">Selecciona un producto</option>
+            <option value="500">Masa de Pizza - $500</option>
+            <option value="25">Fanta - $25</option>
+            <option value="350">Salsa de tomate - $350</option>
+            <option value="25">Coca - $25</option>
+            <option value="1000">Queso Mosarella - $1000</option>
+            <option value="400">Peperoni - $400</option>
+        </select>
+        <label for="cantidad">Cantidad</label>
+        <input id="cantidad" type="number" min="1" max="20" step="1">
+        <button id="boton-promocion" type="button">Ver promoción</button>
+        <button id="calcular" type="button">Calcular</button>
+        <button id="limpiar" type="button">Limpiar</button>
+        <p id="mensaje-promocion" aria-live="polite"></p>
+        <p id="resultado" aria-live="polite"></p>
+    </section>
+
+    <section id="productos-vista">
+        <h2>Vista General de Insumos</h2>
+        <div class="contenedor-productos">
+
+            <div class="producto">
+                <img src="imagenes2/masa.png" alt="Masa para pizza">
+                <h3>Masa para Pizza</h3>
+                <p>Paquete de 50 bolas</p>
+                <p class="precio">$500.00</p>
+                <label for="cantidad-1">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-1"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="Masa para Pizza"
+                    name="cantidades[masaparapiza]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-1">0.00</span></p>
+            </div>
+
+            <div class="producto">
+                <img src="imagenes2/salsa.png" alt="Salsa de tomate">
+                <h3>Salsa de Tomate</h3>
+                <p>Caja de 15 litros</p>
+                <p class="precio">$350.00</p>
+                <label for="cantidad-2">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-2"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="Salsa de Tomate"
+                    name="cantidades[salsadetomate]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-2">0.00</span></p>
+            </div>
+
+            <div class="producto">
+                <img src="imagenes2/queso.png" alt="Queso Mozzarella">
+                <h3>Queso Mozzarella</h3>
+                <p>25 Kilos empacados</p>
+                <p class="precio">$1,200.00</p>
+                <label for="cantidad-3">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-3"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="Queso Mozzarella"
+                    name="cantidades[quezomozarella]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-3">0.00</span></p>
+            </div>
+
+            <div class="producto">
+                <img src="imagenes2/peperoni.png" alt="Pepperoni">
+                <h3>Pepperoni Rebanado</h3>
+                <p>12 Kilos empacados</p>
+                <p class="precio">$800.00</p>
+                <label for="cantidad-4">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-4"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="Pepperoni Rebanado"
+                    name="cantidades[peperoniRebanado]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-4">0.00</span></p>
+            </div>
+
+            <div class="producto">
+                <img src="imagenes2/coca.png" alt="Refresco de cola">
+                <h3>Soda</h3>
+                <p>23 piezas</p>
+                <p class="precio">$25.00</p>
+                <label for="cantidad-5">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-5"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="Soda"
+                    name="cantidades[cocacola]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-5">0.00</span></p>
+            </div>
+
+            <div class="producto">
+                <img src="imagenes2/fanta.png" alt="Fantita de naranja">
+                <h3>fanta</h3>
+                <p>34 piezas</p>
+                <p class="precio">$25.00</p>
+                <label for="cantidad-6">Cantidad:</label>
+                <input
+                    type="number"
+                    id="cantidad-6"
+                    min="0"
+                    max="999"
+                    step="1"
+                    value="0"
+                    data-cantidad-pedido
+                    data-nombre-producto="fanta"
+                    name="cantidades[fantitadenaranja]"
+                    form="form-confirmar">
+                <p>Subtotal: $<span id="subtotal-6">0.00</span></p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="resumen-compra">
+        <h2>Resumen de mi compra</h2>
+        <button type="button" id="calcular-compra">Calcular compra</button>
+        <button type="button" id="vaciar-pedido">Vaciar pedido</button>
+        <p>Importe: $<span id="importe-compra">0.00</span></p>
+        <p>Descuento: $<span id="descuento-compra">0.00</span></p>
+        <p>Total a pagar: $<span id="total-compra">0.00</span></p>
+    </section>
+
+    <section aria-labelledby="titulo-confirmacion">
+        <h2 id="titulo-confirmacion">Confirma tu pedido</h2>
+        <form id="form-confirmar" action="recibir_pedido.php" method="post">
+            <label for="cliente-pedido">Nombre del cliente</label>
+            <input id="cliente-pedido" name="cliente" type="text" required maxlength="60">
+            
+            <label for="horario-pedido">Horario de recolección</label>
+            <select id="horario-pedido" name="horario" required>
+                <option value="">Elige un horario</option>
+                <option value="10:00">10:00</option>
+                <option value="12:00">12:00</option>
+                <option value="16:00">16:00</option>
+            </select>
+            <button type="submit">Confirmar pedido</button>
+        </form>
+
+        <div id="mensaje-pedido" role="status"></div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <section id="inventario">
+            <h2>Tabla de Registro de Inventario</h2>
+            <table>
+                <caption>Disponibilidad y Cantidades de Insumos</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Insumo</th>
+                        <th scope="col">Cantidad</th>
+                        <th scope="col">Imagen</th>
+                        <th scope="col">Acción</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Masa para pizza (Bolas)</td>
+                        <td>50 unidades</td>
+                        <td><img src="imagenes2/masa.png" alt="Masa" width="40"></td>
+                        <td><button type="button">Modificar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Salsa de tomate (Litros)</td>
+                        <td>15 litros</td>
+                        <td><img src="imagenes2/salsa.png" alt="Salsa" width="40"></td>
+                        <td><button type="button">Modificar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Queso Mozzarella (Kilos)</td>
+                        <td>25 kilos</td>
+                        <td><img src="imagenes2/queso.png" alt="Queso" width="40"></td>
+                        <td><button type="button">Modificar</button></td>
+                    </tr>
+                    <tr>
+                        <td>Pepperoni rebanado (Kilos)</td>
+                        <td>12 kilos</td>
+                        <td><img src="imagenes2/peperoni.png" alt="Pepperoni" width="40"></td>
+                        <td><button type="button">Modificar</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+    <footer>
+        <p>Mi negocio - 2026</p>
+    </footer>
+
+</body>
+</html>

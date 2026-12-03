@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Villa's - Registro</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Sistema Villa's</h1>
+    </header>
+
+    <nav class="menu">
+        <a href="index.html">Inicio</a>
+        <a href="Inventario.html">Inventario</a>
+        <a href="AgTrabajadores.html">Nuevos trabajadores</a>
+        <a href="Reportes.html">Reportes</a>
+        <a href="Trabajadores.html">Empleados</a>
+        <a href="opciones.html">Menú</a>
+    </nav>
+
+    <main>
+        <section id="contacto">
+            <h2>Registro de Nuevo Trabajador</h2>
+            <form action="#">
+                <fieldset>
+                    <legend>Datos del Nuevo Trabajador</legend>
+
+                    <label for="nombre">Nombre Completo:</label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Escribe el nombre">
+
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="10 dígitos">
+
+                    <label for="password">Contraseña de acceso:</label>
+                    <input type="password" id="password" name="password" required>
+
+                    <label for="motivo">Tipo de Trabajador / Puesto:</label>
+                    <select id="motivo" name="motivo" required>
+                        <option value="">Selecciona una opción</option>
+                        <option value="mesero">Mesero</option>
+                        <option value="cocinero">Cocinero</option>
+                        <option value="limpieza">Limpieza</option>
+                        <option value="recepcionista">Recepción</option>
+                        <option value="encargado">Encargado</option>
+                    </select>
+                </fieldset>
+
+                <br>
+                <button type="submit">Guardar trabajador</button>
+                <button type="reset">Limpiar formulario</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>Mi negocio - 2026</p>
+    </footer>
+
+</body>
+</html>
